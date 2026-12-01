@@ -1,8 +1,8 @@
-# PS4os
+# OpenOrbis-OS
 
 **Made by stormiewormie (`s.edits.storm` on TikTok)**
 
-A standalone **PlayStation 4 console operating system** (`PS4os-x86_64.iso`) for x86_64 PCs — boot straight from USB or install permanently to your SSD/HDD with zero desktop clutter, zero browser chrome, and built-in **shadPS4** + **GoldHEN** support.
+A standalone **PlayStation 4 console operating system** (`OpenOrbis-OS-x86_64.iso`) for x86_64 PCs — boot straight from USB or install permanently to your SSD/HDD with zero desktop clutter, zero browser chrome, and built-in **shadPS4** + **GoldHEN** support.
 
 ---
 
@@ -28,15 +28,15 @@ A standalone **PlayStation 4 console operating system** (`PS4os-x86_64.iso`) for
 
 ---
 
-## How to Install & Use PS4os
+## How to Install & Use OpenOrbis-OS
 
-### 1. Download `PS4os-x86_64.iso`
-Download the latest **`PS4os-x86_64.iso`** from the **Releases** section of this repository.
+### 1. Download `OpenOrbis-OS-x86_64.iso`
+Download the latest **`OpenOrbis-OS-x86_64.iso`** from the **Releases** section of this repository.
 
 ### 2. Flash to a USB Drive
 1. Insert a USB flash drive (**4 GB or larger** — all data on the USB will be erased).
 2. Open **[Rufus](https://rufus.ie/)** (Windows) or **[balenaEtcher](https://etcher.balena.io/)** (Windows / macOS / Linux).
-3. Select **`PS4os-x86_64.iso`** and your USB drive, then flash it (in Rufus, **DD Image mode** is recommended if prompted).
+3. Select **`OpenOrbis-OS-x86_64.iso`** and your USB drive, then flash it (in Rufus, **DD Image mode** is recommended if prompted).
 
 ### 3. Boot Your PC from the USB
 1. Plug the USB drive into the PC and power it on.
@@ -44,19 +44,19 @@ Download the latest **`PS4os-x86_64.iso`** from the **Releases** section of this
    - *Tip:* Make sure **Secure Boot** is turned **Off** in BIOS/UEFI settings.
 
 ### 4. Choose Install or Test Live
-When booting from the USB/ISO, PS4os opens straight into the **PS4os Installation & Setup** screen:
+When booting from the USB/ISO, OpenOrbis-OS opens straight into the **OpenOrbis-OS Installation & Setup** screen:
 
-- **Install PS4os to Main Drive (SSD / HDD)** *(Recommended for a dedicated console)*
-  1. Select **Install PS4os to Main Drive (SSD / HDD)** using Arrow Keys / D-Pad + `Enter` / `×` (or click).
+- **Install OpenOrbis-OS to Main Drive (SSD / HDD)** *(Recommended for a dedicated console)*
+  1. Select **Install OpenOrbis-OS to Main Drive (SSD / HDD)** using Arrow Keys / D-Pad + `Enter` / `×` (or click).
   2. Pick your internal SSD/HDD (⚠️ **all existing data and OS on the selected drive will be erased**).
-  3. Confirm **Install PS4os Now** and wait 1–4 minutes while PS4os partitions the drive (GPT BIOS + UEFI), installs system files + swap, and configures the PlayStation bootloader.
-  4. When **PS4os Installation Complete!** appears, remove your USB drive and press **Restart Console Now**.
-  5. From now on, your PC boots directly into PS4os every time you turn it on!
-- **Test Now (Use PS4os Without Installing)**
-  - Try PS4os live directly from the USB/ISO without modifying your internal hard drive.
+  3. Confirm **Install OpenOrbis-OS Now** and wait 1–4 minutes while OpenOrbis-OS partitions the drive (GPT BIOS + UEFI), installs system files + swap, and configures the PlayStation bootloader.
+  4. When **OpenOrbis-OS Installation Complete!** appears, remove your USB drive and press **Restart Console Now**.
+  5. From now on, your PC boots directly into OpenOrbis-OS every time you turn it on!
+- **Test Now (Use OpenOrbis-OS Without Installing)**
+  - Try OpenOrbis-OS live directly from the USB/ISO without modifying your internal hard drive.
 
-### 5. First-Time PS4os Setup
-On first boot into PS4os, walk through the quick PS4 Initial Setup wizard:
+### 5. First-Time OpenOrbis-OS Setup
+On first boot into OpenOrbis-OS, walk through the quick PS4 Initial Setup wizard:
 - Choose your **Language**, connect to **Wi-Fi / LAN** (or skip for later), set your **Time Zone**, pick your **Profile Name & Avatar**, and press **Start Now** to enter the PS4 Home screen.
 
 ---
@@ -64,7 +64,7 @@ On first boot into PS4os, walk through the quick PS4 Initial Setup wizard:
 ## How to Install & Play PS4 Games (`.pkg`)
 
 1. Copy decrypted PS4 `.pkg` files (or extracted game folders containing `eboot.bin`) onto a **FAT32 / exFAT / NTFS** USB drive.
-2. Plug the USB drive into your PS4os PC — it auto-mounts automatically.
+2. Plug the USB drive into your OpenOrbis-OS PC — it auto-mounts automatically.
 3. On the PS4 Home screen, open **Library → Install PKG** (or press `F3` on keyboard).
 4. Browse your USB drive, select a `.pkg`, and press `×` / `Enter` to install it directly onto internal storage (or a USB Extended Storage SSD configured in **Settings → Devices → USB Storage Devices**).
 5. Return to the Home screen, select your game tile, and press `×` / `Enter` to launch via **shadPS4**.
@@ -102,22 +102,23 @@ You can test the ISO and full SSD installation safely inside **Oracle VirtualBox
 2. **Memory**: `4096 MB` (4 GB minimum).
 3. **CPU**: `4–6` cores, `100%` execution cap, **KVM** paravirtualization.
 4. **Display**: Graphics Controller **`VMSVGA`**, **`128–256 MB`** VRAM, check **Enable 3D Acceleration**.
-5. **Storage**: Create a **`32 GB+`** virtual SSD (SATA/AHCI) and attach **`PS4os-x86_64.iso`** to the virtual optical drive.
-6. **Audio**: Enable Audio Output (**Windows WASAPI** / **Intel HD Audio**).
-7. **Optional Shared Folders** *(to access `.pkg` files on your host PC)*:
-   Add VirtualBox Shared Folders named `WindowsDrive` (read-only), `Downloads`, or `PS4Games` — PS4os automatically mounts them under `/media/openps4/` so they show right up in **Library → Install PKG**!
-8. After installing PS4os onto the virtual SSD, power off the VM, **remove the ISO** from the optical drive (or set **Hard Disk** first in Boot Order), and start the VM to boot straight from the installed PS4os SSD.
+5. **Storage**: Create a **`32 GB+`** virtual SSD (SATA/AHCI) and attach **`OpenOrbis-OS-x86_64.iso`** to the virtual optical drive.
+6. **Audio**: Enable Audio Output (**Windows WASAPI** + Audio Controller: **`ICH AC97`** — recommended over Intel HDA in VirtualBox 7; OpenOrbis-OS locks AC97 to exact `48000 Hz` for crackle-free, zero-dropout audio).
+7. **Optional USB Controller in VirtualBox**: While the VM is running, click **Devices → USB → [Your DUALSHOCK 4 / DualSense / Xbox Controller]** in the VirtualBox menu bar to pass it directly to OpenOrbis-OS.
+8. **Optional Shared Folders** *(to access `.pkg` files on your host PC)*:
+   Add VirtualBox Shared Folders named `WindowsDrive` (read-only), `Downloads`, or `PS4Games` — OpenOrbis-OS automatically mounts them under `/media/openps4/` so they show right up in **Library → Install PKG**!
+9. After installing OpenOrbis-OS onto the virtual SSD, power off the VM, **remove the ISO** from the optical drive (or set **Hard Disk** first in Boot Order), and start the VM to boot straight from the installed OpenOrbis-OS SSD.
 
-> *Note:* VirtualBox is great for testing menus, audio, settings, and installation, while full 60–120 FPS Vulkan PS4 gameplay via `shadPS4` requires booting PS4os directly on real PC hardware with a Vulkan GPU.
+> *Note:* VirtualBox is great for testing menus, audio, settings, and installation, while full 60–120 FPS Vulkan PS4 gameplay via `shadPS4` requires booting OpenOrbis-OS directly on real PC hardware with a Vulkan GPU.
 
 ---
 
 ## Troubleshooting
 
 - **PC won't boot the USB:** Disable **Secure Boot** in BIOS/UEFI and verify USB boot is enabled (or re-flash using Rufus in **DD Image mode**).
-- **Pairing a DUALSHOCK 4 / DualSense wirelessly:** Hold **SHARE + PS** (or **Create + PS**) until the light bar blinks rapidly, then open **Settings → Devices → Bluetooth Devices → Scan** in PS4os.
+- **Pairing a DUALSHOCK 4 / DualSense wirelessly:** Hold **SHARE + PS** (or **Create + PS**) until the light bar blinks rapidly, then open **Settings → Devices → Bluetooth Devices → Scan** in OpenOrbis-OS.
 - **Switching Audio Output (HDMI / Speakers / Bluetooth):** Open **Settings → Sound and Screen → Audio Output Settings** and choose your active output device.
-- **Older / Legacy GPU graphics issues:** At the GRUB boot prompt (or on older non-Vulkan GPUs), PS4os automatically falls back to its fast 2D PS4 Blue Wave so menus stay smooth.
+- **Older / Legacy GPU graphics issues:** At the GRUB boot prompt (or on older non-Vulkan GPUs), OpenOrbis-OS automatically falls back to its fast 2D PS4 Blue Wave so menus stay smooth.
 
 ---
 
@@ -125,4 +126,4 @@ You can test the ISO and full SSD installation safely inside **Oracle VirtualBox
 
 - **Created by:** **stormiewormie** (`s.edits.storm` on TikTok)
 - **Emulator:** Powered by the open-source [shadPS4](https://github.com/shadps4-emu/shadPS4) emulator.
-- **Legal:** PS4os does **not** include any copyrighted Sony PlayStation firmware, BIOS, keys, or commercial games. Users are responsible for supplying their own legally obtained homebrew or game backups.
+- **Legal:** OpenOrbis-OS does **not** include any copyrighted Sony PlayStation firmware, BIOS, keys, or commercial games. Users are responsible for supplying their own legally obtained homebrew or game backups.

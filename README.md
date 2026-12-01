@@ -2,21 +2,74 @@
 
 **Made by stormiewormie (`s.edits.storm` on TikTok)**
 
-A standalone **PlayStation 4 console operating system** for x86_64 PCs — built on Debian 12 (Bookworm), **shadPS4**, **GoldHEN**, PipeWire audio, and a dedicated native **GTK3 + WebKit2GTK** console shell (zero browser chrome, zero Linux desktop flash, zero login screen).
+A standalone **PlayStation 4 console operating system** (`PS4os-x86_64.iso`) for x86_64 PCs — boot straight from USB or install permanently to your SSD/HDD with zero desktop clutter, zero browser chrome, and built-in **shadPS4** + **GoldHEN** support.
 
 ---
 
-## Features
+## Highlights
 
-- **Native Console Shell (`ps4os-shell`)** — Dedicated borderless fullscreen GTK3 + WebKit2GTK console host with transparent RGBA overlays (Quick Menu & Share Menu float directly over live `shadPS4` gameplay on hardware GPUs) and zero Chromium overhead.
-- **60–120 FPS GPU & CPU Auto-Tuning** — Unlocks CPU `performance` governor + Turbo Boost, AMD/Intel high-performance GPU clocks, multi-threaded Mesa/Vulkan (`MESA_GLTHREAD`, `RADV_PERFTEST=gpl,nggc`), automatic high-refresh display selection (up to 120–144 Hz), and `shadPS4` 120 Hz `Mailbox` + FSR presets down to **4 GB RAM** PCs (`zstd` `zram0` + console swap).
-- **Instant Live USB / ISO Setup & Disk Installer** — Booting from the ISO jumps straight into the PS4-styled **PS4os Installation & Setup** screen over the flowing PS4 Blue Wave:
-  - **Install PS4os to Main Drive (SSD / HDD)**: Partitions GPT (BIOS + UEFI), extracts PS4os, sets up console virtual memory swap, installs GRUB + pure-black PlayStation boot splash, and boots directly into PS4os every time you power on.
-  - **Test Now (Use PS4os Without Installing)**: Try PS4os live from USB/ISO without modifying your internal drive.
-- **PlayStation 4 Emulation & PKG Support** — Pre-bundles **shadPS4** (Linux x86_64) and `pkgextract`, auto-detects internal & USB/extended drives for `.pkg` installation (`Library → Install PKG`), supports up to **4 local multiplayer / split-screen controllers** (`users.json` sync + real DUALSHOCK 4 / DualSense RGB Light Bar colors: Blue, Red, Green, Pink), and global in-game **PS** and **SHARE** buttons.
-- **Authentic PS4 UI & System Apps** — Flowing PS4 Blue Wave (WebGL2 + fast Canvas 2D fallback), **GoldHEN** (FTP, BinLoader, Klog, Cheats, Patches, Plugins, Temp Overlay), **PlayStation Store** (homebrew & themes), **Capture Gallery**, **Internet Browser** (with adblock), **Music Player**, **What's New**, **Trophies / Friends / Messages / Communities / Events / Party / Profile**, **Remote Play**, **On-Screen Controller Keyboard (OSK)**, **Quick Menu**, and full real-hardware **Settings** (Wi-Fi/LAN, Bluetooth, Display, Audio, Storage, Extended USB SSDs, Themes, Language, Time, Power).
-- **PipeWire Audio** — 48 kHz PipeWire + WirePlumber + PipeWire-Pulse + Web Audio BGM & UI sound effects + GStreamer & OpenAL support for games and media.
-- **Windows Live Preview Mode** — Test PS4os and launch `shadPS4` games directly on Windows 10/11 without rebooting via [`Start-PS4os-Preview.bat`](Start-PS4os-Preview.bat).
+- **Dedicated Native Console Shell** — Boots straight into an authentic PS4 interface with the flowing PS4 Blue Wave, PlayStation boot splash, Quick Menu, Share Menu, and On-Screen Keyboard (OSK).
+- **60–120 FPS Auto-Performance Tuning** — Automatically enables CPU `performance` mode + Turbo Boost, high-performance AMD/Intel GPU clocks, multi-threaded Mesa/Vulkan drivers, high-refresh display support (up to 120–144 Hz), and `shadPS4` 120 Hz `Mailbox` + FSR scaling down to **4 GB RAM** PCs (`zstd` compressed `zram` + console virtual memory swap).
+- **Pre-Bundled `shadPS4` & `GoldHEN`** — Ready out of the box with `shadPS4`, `pkgextract`, GoldHEN FTP / BinLoader / Klog / Cheats / Patches / Plugins / Temp Overlay, and PlayStation Store homebrew/themes.
+- **1–4 Player Local Multiplayer & Real Controller LEDs** — Plug-and-play USB & Bluetooth support for **DUALSHOCK 4** and **DualSense** controllers with real Player 1–4 RGB Light Bar colors (**Blue**, **Red**, **Green**, **Pink**) and global in-game **PS** & **SHARE** buttons.
+- **Full PS4 System Apps & Real Hardware Settings** — Wi-Fi & LAN, Bluetooth pairing, Display Resolution, PipeWire Audio, Internal & USB Extended SSD Storage, Capture Gallery (screenshots & clips), Internet Browser (with built-in adblock), Music Player, Trophies, Friends/Messages/Party/Profile, Themes, and Remote Play.
+
+---
+
+## System Requirements
+
+| Component | Minimum | Recommended |
+| :--- | :--- | :--- |
+| **CPU** | 64-bit x86_64 (4+ threads) | Modern Intel / AMD 6+ threads |
+| **RAM** | **4 GB** (auto-tuned with `zram` + swap) | **8–16 GB+** |
+| **GPU** | Vulkan 1.3 capable (Intel UHD / AMD / NVIDIA) | Dedicated Vulkan GPU (RX / GTX / RTX / Arc) |
+| **Storage** | 8 GB USB drive (Live) / 32 GB+ SSD/HDD (Install) | 128 GB+ SSD / NVMe |
+| **Boot Mode** | Legacy BIOS or UEFI (64-bit, **Secure Boot Off**) | UEFI 64-bit (**Secure Boot Off**) |
+
+---
+
+## How to Install & Use PS4os
+
+### 1. Download `PS4os-x86_64.iso`
+Download the latest **`PS4os-x86_64.iso`** from the **Releases** section of this repository.
+
+### 2. Flash to a USB Drive
+1. Insert a USB flash drive (**4 GB or larger** — all data on the USB will be erased).
+2. Open **[Rufus](https://rufus.ie/)** (Windows) or **[balenaEtcher](https://etcher.balena.io/)** (Windows / macOS / Linux).
+3. Select **`PS4os-x86_64.iso`** and your USB drive, then flash it (in Rufus, **DD Image mode** is recommended if prompted).
+
+### 3. Boot Your PC from the USB
+1. Plug the USB drive into the PC and power it on.
+2. Press your PC's **Boot Menu** key (`F12`, `F11`, `F8`, `Esc`, or `Del` depending on motherboard/laptop) and choose your USB drive.
+   - *Tip:* Make sure **Secure Boot** is turned **Off** in BIOS/UEFI settings.
+
+### 4. Choose Install or Test Live
+When booting from the USB/ISO, PS4os opens straight into the **PS4os Installation & Setup** screen:
+
+- **Install PS4os to Main Drive (SSD / HDD)** *(Recommended for a dedicated console)*
+  1. Select **Install PS4os to Main Drive (SSD / HDD)** using Arrow Keys / D-Pad + `Enter` / `×` (or click).
+  2. Pick your internal SSD/HDD (⚠️ **all existing data and OS on the selected drive will be erased**).
+  3. Confirm **Install PS4os Now** and wait 1–4 minutes while PS4os partitions the drive (GPT BIOS + UEFI), installs system files + swap, and configures the PlayStation bootloader.
+  4. When **PS4os Installation Complete!** appears, remove your USB drive and press **Restart Console Now**.
+  5. From now on, your PC boots directly into PS4os every time you turn it on!
+- **Test Now (Use PS4os Without Installing)**
+  - Try PS4os live directly from the USB/ISO without modifying your internal hard drive.
+
+### 5. First-Time PS4os Setup
+On first boot into PS4os, walk through the quick PS4 Initial Setup wizard:
+- Choose your **Language**, connect to **Wi-Fi / LAN** (or skip for later), set your **Time Zone**, pick your **Profile Name & Avatar**, and press **Start Now** to enter the PS4 Home screen.
+
+---
+
+## How to Install & Play PS4 Games (`.pkg`)
+
+1. Copy decrypted PS4 `.pkg` files (or extracted game folders containing `eboot.bin`) onto a **FAT32 / exFAT / NTFS** USB drive.
+2. Plug the USB drive into your PS4os PC — it auto-mounts automatically.
+3. On the PS4 Home screen, open **Library → Install PKG** (or press `F3` on keyboard).
+4. Browse your USB drive, select a `.pkg`, and press `×` / `Enter` to install it directly onto internal storage (or a USB Extended Storage SSD configured in **Settings → Devices → USB Storage Devices**).
+5. Return to the Home screen, select your game tile, and press `×` / `Enter` to launch via **shadPS4**.
+
+> **Note:** Only decrypted PS4 homebrew / FPKG packages or extracted game folders (`eboot.bin`) can run in `shadPS4`. Retail Sony-encrypted `.pkg` files cannot be decrypted on PC. If a game needs a newer `shadPS4` build, update it anytime in **Settings → System Software Update**.
 
 ---
 
@@ -24,100 +77,52 @@ A standalone **PlayStation 4 console operating system** for x86_64 PCs — built
 
 | Action | DUALSHOCK 4 / DualSense | Keyboard |
 | :--- | :--- | :--- |
-| Navigate | D-Pad / Left Stick | Arrow Keys / `W` `A` `S` `D` |
+| Navigate Menus | D-Pad / Left Stick | Arrow Keys / `W` `A` `S` `D` |
 | Confirm (`×`) | Cross | `Enter` / `Space` |
 | Back (`○`) | Circle | `Esc` / `Backspace` |
-| Options | `OPTIONS` | `Tab` / `O` |
-| Detail / Library (`□`) | Square | `Square` |
-| Switch Row (`△`) | Triangle | `T` / `↑` `↓` |
-| Jump First / Last (`L1`/`R1`) | `L1` / `R1` | `Q` / `E` / `Home` / `End` |
-| Home / Suspend Game | Short-press `PS` | `Alt+Home` |
+| Options Menu | `OPTIONS` | `Tab` / `O` |
+| Game Details / Library (`□`) | Square | `Square` |
+| Switch Top / Game Row (`△`) | Triangle | `T` / `↑` `↓` |
+| Jump First / Last (`L1` / `R1`) | `L1` / `R1` | `Q` / `E` / `Home` / `End` |
+| Suspend Game / Return Home | Short-press `PS` | `Alt+Home` |
 | Quick Menu Overlay | Hold `PS` | Hold `Win` / `F1` |
 | Share Menu / Screenshot / Clip | `SHARE` (Tap / Hold / Double-tap) | `F9` / `PrintScreen` / `Shift+F9` |
 | Install PKG Shortcut | Library → Install PKG | `F3` |
-| GoldHEN Shortcut | Top Function Row | `F4` |
-| Sign In Player 1–4 | Press `PS` on Controller 2–4 | `Alt+1` .. `Alt+4` |
-| Mute / Unmute | Quick Menu → Sound | `M` |
+| GoldHEN Menu | Top Row → GoldHEN | `F4` |
+| Add / Switch Player 1–4 | Press `PS` on Controller 2–4 | `Alt+1` .. `Alt+4` |
+| Mute / Unmute Audio | Quick Menu → Sound | `M` |
 
 ---
 
-## Building `PS4os-x86_64.iso`
+## Testing in VirtualBox (Optional)
 
-### On Windows (via WSL2 Debian)
+You can test the ISO and full SSD installation safely inside **Oracle VirtualBox**:
 
-1. Install WSL2 Debian once in an **Administrator PowerShell** and restart if prompted:
-   ```powershell
-   wsl --install -d Debian
-   ```
-2. Run the Windows ISO build helper:
-   ```powershell
-   .\build-iso-windows.ps1
-   ```
-   This builds the hybrid BIOS + UEFI bootable image at `dist/PS4os-x86_64.iso` (~920 MB).
+1. Create a new VM: **Type: Linux**, **Version: Debian (64-bit)**.
+2. **Memory**: `4096 MB` (4 GB minimum).
+3. **CPU**: `4–6` cores, `100%` execution cap, **KVM** paravirtualization.
+4. **Display**: Graphics Controller **`VMSVGA`**, **`128–256 MB`** VRAM, check **Enable 3D Acceleration**.
+5. **Storage**: Create a **`32 GB+`** virtual SSD (SATA/AHCI) and attach **`PS4os-x86_64.iso`** to the virtual optical drive.
+6. **Audio**: Enable Audio Output (**Windows WASAPI** / **Intel HD Audio**).
+7. **Optional Shared Folders** *(to access `.pkg` files on your host PC)*:
+   Add VirtualBox Shared Folders named `WindowsDrive` (read-only), `Downloads`, or `PS4Games` — PS4os automatically mounts them under `/media/openps4/` so they show right up in **Library → Install PKG**!
+8. After installing PS4os onto the virtual SSD, power off the VM, **remove the ISO** from the optical drive (or set **Hard Disk** first in Boot Order), and start the VM to boot straight from the installed PS4os SSD.
 
-### On Linux
-
-```bash
-sudo bash iso-builder/build-iso.sh
-```
+> *Note:* VirtualBox is great for testing menus, audio, settings, and installation, while full 60–120 FPS Vulkan PS4 gameplay via `shadPS4` requires booting PS4os directly on real PC hardware with a Vulkan GPU.
 
 ---
 
-## Flashing to USB & Installing on a PC
+## Troubleshooting
 
-1. Flash `dist/PS4os-x86_64.iso` to a USB drive using **[Rufus](https://rufus.ie/)** (DD Image mode recommended) or **[balenaEtcher](https://etcher.balena.io/)**.
-2. Boot your PC from the USB drive (BIOS or UEFI — Secure Boot off).
-3. On the **PS4os Installation & Setup** screen:
-   - Choose **Install PS4os to Main Drive (SSD / HDD)** to wipe a target drive and install PS4os permanently, then remove the USB drive and restart.
-   - Or choose **Test Now (Use PS4os Without Installing)** to try PS4os live from USB.
-
----
-
-## Testing in VirtualBox
-
-Recommended VM settings:
-- **Type / Version**: Linux → Debian (64-bit)
-- **RAM**: `4096 MB` (4 GB minimum)
-- **CPU**: `4–6` cores, `100%` execution cap, KVM paravirtualization
-- **Display**: `VMSVGA`, `128–256 MB` VRAM, **Enable 3D Acceleration**
-- **Storage**: `32 GB+` virtual SSD (SATA/AHCI) + attach `dist/PS4os-x86_64.iso` to optical drive
-- **Audio**: Windows Host WASAPI + Intel HDA (Output enabled)
-- **Optional Shared Folders** (auto-mounted under `/media/openps4/`): `WindowsDrive`, `Downloads`, `PS4Games`
-
----
-
-## Running Windows Preview Mode (No VM or Reboot Required)
-
-Double-click [`Start-PS4os-Preview.bat`](Start-PS4os-Preview.bat) (or run `.\run-ps4os-preview.ps1`) on Windows 10/11 to launch PS4os locally with live `shadPS4` game launching, global `PS`/`SHARE` button support, and 1–4 player `users.json` multiplayer sync.
-
----
-
-## Project Structure
-
-```text
-openPS4-os/
-├── host/                        # ps4osd Python system daemon (HTTP + WebSocket + evdev + shadPS4 + GoldHEN)
-│   ├── openps4d.py              # Local daemon, WebSocket bridge, boot-mode API, global gamepad watcher
-│   ├── linux_system.py          # Hardware settings (Wi-Fi, Bluetooth, PipeWire, Display, Storage, Disk Installer)
-│   ├── pkg_manager.py           # PS4 .pkg metadata parser, pkgextract, shadPS4 launcher & hardware auto-tuner
-│   ├── goldhen_manager.py       # GoldHEN FTP, BinLoader, Klog, Cheats, Patches, Plugins
-│   └── social_and_store.py      # PlayStation Store, Trophies, Captures, Music, Friends/LAN discovery
-├── iso-builder/                 # Bootable hybrid BIOS + UEFI ISO builder
-│   ├── build-iso.sh             # Full Debian 12 + Mesa Vulkan + PipeWire + shadPS4 + Plymouth ISO generator
-│   ├── ps4os-shell.py           # Native GTK3 + WebKit2GTK console shell host
-│   ├── openps4-session.sh       # Xorg + Openbox borderless fullscreen + PipeWire + GPU/refresh setup
-│   ├── openps4-install-disk.sh  # GPT BIOS+UEFI permanent SSD/HDD installer
-│   └── ps4os-adblock/           # Built-in browser adblock rules
-├── shell/                       # PS4os UI (Wave renderer, Home, Quick Menu, Share Menu, Settings, Setup, Installer)
-├── build-iso-windows.ps1        # One-click WSL2 Debian ISO builder for Windows
-├── run-ps4os-preview.ps1        # Windows live preview host + shadPS4 bridge
-└── Start-PS4os-Preview.bat      # Double-click launcher for Windows preview
-```
+- **PC won't boot the USB:** Disable **Secure Boot** in BIOS/UEFI and verify USB boot is enabled (or re-flash using Rufus in **DD Image mode**).
+- **Pairing a DUALSHOCK 4 / DualSense wirelessly:** Hold **SHARE + PS** (or **Create + PS**) until the light bar blinks rapidly, then open **Settings → Devices → Bluetooth Devices → Scan** in PS4os.
+- **Switching Audio Output (HDMI / Speakers / Bluetooth):** Open **Settings → Sound and Screen → Audio Output Settings** and choose your active output device.
+- **Older / Legacy GPU graphics issues:** At the GRUB boot prompt (or on older non-Vulkan GPUs), PS4os automatically falls back to its fast 2D PS4 Blue Wave so menus stay smooth.
 
 ---
 
 ## Credits & Legal Notice
 
-- **Creator**: Made by **stormiewormie** (`s.edits.storm` on TikTok).
-- **Emulator**: Integrates the open-source [shadPS4](https://github.com/shadps4-emu/shadPS4) project for Linux/Windows x86_64.
-- PS4os does **not** include copyrighted Sony firmware, BIOS, encryption keys, or commercial PS4 games. Users must supply their own legally obtained homebrew or game dumps.
+- **Created by:** **stormiewormie** (`s.edits.storm` on TikTok)
+- **Emulator:** Powered by the open-source [shadPS4](https://github.com/shadps4-emu/shadPS4) emulator.
+- **Legal:** PS4os does **not** include any copyrighted Sony PlayStation firmware, BIOS, keys, or commercial games. Users are responsible for supplying their own legally obtained homebrew or game backups.

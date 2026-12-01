@@ -1,0 +1,18 @@
+# Built ISO images & temporary artifacts (upload ISOs via GitHub Releases instead)
+dist/*.iso
+dist/*.img
+*.iso
+
+# Local Windows preview runtime data & downloaded shadPS4 binaries / games
+preview-data/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

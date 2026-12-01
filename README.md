@@ -2,7 +2,16 @@
 
 **Made by stormiewormie (`s.edits.storm` on TikTok)**
 
-A standalone **PlayStation 4 console operating system** (`OpenOrbis-OS-x86_64.iso`) for x86_64 PCs — boot straight from USB or install permanently to your SSD/HDD with zero desktop clutter, zero browser chrome, and built-in **shadPS4** + **GoldHEN** support.
+A standalone **PlayStation 4 console operating system** available in **64-bit** (`OpenOrbis-OS-x86_64.iso`) and **32-bit** (`OpenOrbis-OS-i386.iso`) editions — boot straight from USB or install permanently to your SSD/HDD with zero desktop clutter, zero browser chrome, and built-in **shadPS4** + **GoldHEN** support (64-bit).
+
+---
+
+## Available ISO Downloads
+
+| Edition | File | Architecture | Notes |
+| :--- | :--- | :--- | :--- |
+| **64-bit (Recommended)** | `OpenOrbis-OS-x86_64.iso` | x86_64 (BIOS + 64-bit UEFI) | Full OpenOrbis-OS + pre-bundled **shadPS4** PS4 game emulator & **GoldHEN** |
+| **32-bit (Legacy PCs)** | `OpenOrbis-OS-i386.iso` | i386 PAE (BIOS + 32-bit UEFI) | Full OpenOrbis-OS console shell, Flow, apps, browser, themes & P2P social for 32-bit PCs *(PS4 emulation requires 64-bit)* |
 
 ---
 

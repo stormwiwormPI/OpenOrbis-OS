@@ -18,7 +18,7 @@ A standalone **PlayStation 4 console operating system** available in **64-bit** 
 ## Highlights
 
 - **Dedicated Native Console Shell** — Boots straight into an authentic PS4 interface with the flowing PS4 Blue Wave, PlayStation boot splash, Quick Menu, Share Menu, and On-Screen Keyboard (OSK).
-- **60–120 FPS Auto-Performance Tuning** — Automatically enables CPU `performance` mode + Turbo Boost, high-performance AMD/Intel GPU clocks, multi-threaded Mesa/Vulkan drivers, high-refresh display support (up to 120–144 Hz), and `shadPS4` 120 Hz `Mailbox` + FSR scaling down to **4 GB RAM** PCs (`zstd` compressed `zram` + console virtual memory swap).
+- **60–120 FPS Auto-Performance Tuning** — Automatically enables CPU `performance` mode + Turbo Boost, high-performance Intel/AMD GPU clocks, multi-threaded Mesa/Vulkan drivers, universal HDMI/TV auto-switching, and `shadPS4` max-FPS Vulkan tuning (`Immediate` present mode, persistent shader cache, 60 Hz vblank) down to **4 GB RAM** PCs (`zstd` compressed `zram` + console virtual memory swap).
 - **Pre-Bundled `shadPS4` & `GoldHEN`** — Ready out of the box with `shadPS4`, `pkgextract`, GoldHEN FTP / BinLoader / Klog / Cheats / Patches / Plugins / Temp Overlay, and PlayStation Store homebrew/themes.
 - **1–4 Player Local Multiplayer & Real Controller LEDs** — Plug-and-play USB & Bluetooth support for **DUALSHOCK 4** and **DualSense** controllers with real Player 1–4 RGB Light Bar colors (**Blue**, **Red**, **Green**, **Pink**) and global in-game **PS** & **SHARE** buttons.
 - **Full PS4 System Apps & Real Hardware Settings** — Wi-Fi & LAN, Bluetooth pairing, Display Resolution, PipeWire Audio, Internal & USB Extended SSD Storage, Capture Gallery (screenshots & clips), Internet Browser (with built-in adblock), Music Player, Trophies, Friends/Messages/Party/Profile, Themes, and Remote Play.
@@ -34,6 +34,22 @@ A standalone **PlayStation 4 console operating system** available in **64-bit** 
 | **GPU** | Vulkan 1.3 capable (Intel UHD / AMD / NVIDIA) | Dedicated Vulkan GPU (RX / GTX / RTX / Arc) |
 | **Storage** | 8 GB USB drive (Live) / 32 GB+ SSD/HDD (Install) | 128 GB+ SSD / NVMe |
 | **Boot Mode** | Legacy BIOS or UEFI (64-bit, **Secure Boot Off**) | UEFI 64-bit (**Secure Boot Off**) |
+
+---
+
+## GPU & NVIDIA GTX / RTX Drivers
+
+- **Intel (HD / UHD / Iris Xe / Arc)** and **AMD (Radeon RX / Vega / RDNA / ATI)** drivers + full **Vulkan 1.3** (`ANV` / `RADV`) are **preinstalled** and work at full speed out of the box (including HDMI / DisplayPort TVs & monitors).
+- **NVIDIA (GTX / RTX):** Open-source `nouveau` and Mesa `NVK` drivers are preinstalled so **HDMI / DisplayPort output and the OpenOrbis-OS UI work out of the box** (and Turing/Ampere/Ada cards such as GTX 16-series and RTX 20/30/40 have basic open-source Vulkan).
+- **Proprietary NVIDIA drivers are NOT preinstalled** in the universal ISO. For **full `shadPS4` gaming performance on NVIDIA GTX 750 / 900 / 10 / 16 and RTX 20 / 30 / 40 GPUs**, you must install the NVIDIA driver yourself after installing OpenOrbis-OS to your drive and connecting to the internet:
+  1. Press **`Ctrl + Alt + F2`** to open the system terminal and log in (`root` / `openps4`).
+  2. Run:
+     ```bash
+     apt update && apt install -y nvidia-driver firmware-misc-nonfree
+     reboot
+     ```
+  3. Make sure **Secure Boot** is turned **Off** in BIOS/UEFI so the NVIDIA kernel module loads cleanly.
+  - *Note:* Older Kepler GPUs (GTX 600 / 700 series such as GTX 660 / 760 / 770 / 780) work for display output and the OpenOrbis-OS menus, but do not support Vulkan 1.3 required by `shadPS4`.
 
 ---
 
@@ -93,7 +109,7 @@ On first boot into OpenOrbis-OS, walk through the quick PS4 Initial Setup wizard
 | Game Details / Library (`□`) | Square | `Square` |
 | Switch Top / Game Row (`△`) | Triangle | `T` / `↑` `↓` |
 | Jump First / Last (`L1` / `R1`) | `L1` / `R1` | `Q` / `E` / `Home` / `End` |
-| Suspend Game / Return Home | Short-press `PS` | `Alt+Home` |
+| Suspend Game / Return Home | Short-press `PS` | Short-press `Win` |
 | Quick Menu Overlay | Hold `PS` | Hold `Win` / `F1` |
 | Share Menu / Screenshot / Clip | `SHARE` (Tap / Hold / Double-tap) | `F9` / `PrintScreen` / `Shift+F9` |
 | Install PKG Shortcut | Library → Install PKG | `F3` |

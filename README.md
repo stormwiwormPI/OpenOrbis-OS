@@ -37,19 +37,13 @@ A standalone **PlayStation 4 console operating system** available in **64-bit** 
 
 ---
 
-## GPU & NVIDIA GTX / RTX Drivers
+## GPU, Wi-Fi & NVIDIA GTX / RTX Drivers (Automatic Scanner)
 
 - **Intel (HD / UHD / Iris Xe / Arc)** and **AMD (Radeon RX / Vega / RDNA / ATI)** drivers + full **Vulkan 1.3** (`ANV` / `RADV`) are **preinstalled** and work at full speed out of the box (including HDMI / DisplayPort TVs & monitors).
-- **NVIDIA (GTX / RTX):** Open-source `nouveau` and Mesa `NVK` drivers are preinstalled so **HDMI / DisplayPort output and the OpenOrbis-OS UI work out of the box** (and Turing/Ampere/Ada cards such as GTX 16-series and RTX 20/30/40 have basic open-source Vulkan).
-- **Proprietary NVIDIA drivers are NOT preinstalled** in the universal ISO. For **full `shadPS4` gaming performance on NVIDIA GTX 750 / 900 / 10 / 16 and RTX 20 / 30 / 40 GPUs**, you must install the NVIDIA driver yourself after installing OpenOrbis-OS to your drive and connecting to the internet:
-  1. Press **`Ctrl + Alt + F2`** to open the system terminal and log in (`root` / `openps4`).
-  2. Run:
-     ```bash
-     apt update && apt install -y nvidia-driver firmware-misc-nonfree
-     reboot
-     ```
-  3. Make sure **Secure Boot** is turned **Off** in BIOS/UEFI so the NVIDIA kernel module loads cleanly.
-  - *Note:* Older Kepler GPUs (GTX 600 / 700 series such as GTX 660 / 760 / 770 / 780) work for display output and the OpenOrbis-OS menus, but do not support Vulkan 1.3 required by `shadPS4`.
+- **Automatic In-OS Driver Scanner (Live USB & Installed Disk):** Whenever your PC is connected to Wi-Fi or Ethernet, OpenOrbis-OS automatically scans your GPU, Vulkan ICD, Wi-Fi, Bluetooth, and Audio firmware. If any drivers are missing (such as proprietary NVIDIA GTX/RTX drivers or laptop Wi-Fi/SOF firmware), a popup asks if you want to **Install Remaining Drivers** right inside the PS4 UI (you can also scan anytime in **Settings → System → Hardware Drivers**).
+- **`Ctrl + Alt + F2` Driver Console (`[y/n]` Prompt):** Pressing **`Ctrl + Alt + F2`** (`tty2`, login `openps4` / `openps4`) automatically scans your hardware and prompts **`Install the required missing drivers now? [y/n]`**, automatically enabling Debian non-free repositories and installing NVIDIA (`nvidia-driver`) or missing firmware for you (with an optional reboot prompt).
+  - *NVIDIA tip:* Make sure **Secure Boot** is turned **Off** in BIOS/UEFI so the NVIDIA kernel module loads cleanly.
+  - *Older Kepler GPUs (GTX 600 / 700 series):* Work for display output and OpenOrbis-OS menus, though Vulkan 1.3 games require Maxwell (GTX 750/900+) or newer (otherwise OpenOrbis-OS uses automatic safe fallback rendering).
 
 ---
 
@@ -94,7 +88,15 @@ On first boot into OpenOrbis-OS, walk through the quick PS4 Initial Setup wizard
 4. Browse your USB drive, select a `.pkg`, and press `×` / `Enter` to install it directly onto internal storage (or a USB Extended Storage SSD configured in **Settings → Devices → USB Storage Devices**).
 5. Return to the Home screen, select your game tile, and press `×` / `Enter` to launch via **shadPS4**.
 
-> **Note:** Only decrypted PS4 homebrew / FPKG packages or extracted game folders (`eboot.bin`) can run in `shadPS4`. Retail Sony-encrypted `.pkg` files cannot be decrypted on PC. If a game needs a newer `shadPS4` build, update it anytime in **Settings → System Software Update**.
+> **Note:** Only decrypted PS4 homebrew / FPKG packages or extracted game folders (`eboot.bin`) can run in `shadPS4` (OpenOrbis-OS includes a universal non-AVX2 compatibility build + 3-stage self-healing Vulkan fallback so all 64-bit PCs launch cleanly without exit code `-4` crashes). Retail Sony-encrypted `.pkg` files cannot be decrypted on PC. If a game needs a newer `shadPS4` build, update it anytime in **Settings → System Software Update**.
+
+---
+
+## Custom & Dynamic PS4 Themes (`.pkg` / `.p3t` / `.zip`)
+
+1. Copy decrypted PS4 Theme `.pkg` / `.zip` packages or Sony `.p3t` themes (such as themes from [PlayStation Universe PS4 Themes](https://www.psu.com/themes/)) onto your USB drive.
+2. Open **Library → Install PKG** (or press `F3`) and select the theme file.
+3. OpenOrbis-OS installs it directly into **Settings → Themes** *(never into your game row!)* with full custom wallpapers (Home + Function screens), animated/dynamic backgrounds, custom Function & App icons, focus lighting/glow, colors, and custom UI sound effects / BGM.
 
 ---
 

@@ -26,11 +26,15 @@ open-source licenses, you may not:
 - Reverse engineer, decompile, or disassemble the Proprietary Software.
 
 Trademarks:
-"OpenOrbis-OS" and associated logos are trademarks of stormwiwormPI. All other
-trademarks, product names, and logos are the property of their respective
-owners. OpenOrbis-OS is an independent project and is not affiliated with,
-endorsed by, or sponsored by Sony Interactive Entertainment or the upstream
-shadPS4 and Debian projects.
+"OpenOrbis-OS" is a project name of stormwiwormPI. All PlayStation-related
+trademarks, product names, logos, UI icons, artwork, and UI sound effects
+included for interface familiarity remain the property of Sony Interactive
+Entertainment Inc., are not claimed as proprietary work of stormwiwormPI, and
+will be removed or replaced upon valid rightsholder request. OpenOrbis-OS does
+not include Sony PlayStation firmware, BIOS, cryptographic keys, .sprx
+modules, or retail games. OpenOrbis-OS is an independent project and is not
+affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment
+or the upstream shadPS4 and Debian projects.
 
 Disclaimer of Warranty & Limitation of Liability:
 THE PROPRIETARY SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT

@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🎮 OpenOrbis-OS
+# OpenOrbis-OS
 
-**A standalone PlayStation 4 Console Operating System for PC**
+**A standalone PlayStation 4 Console Operating System for PC**  
 *Created by **stormiewormie** (`s.edits.storm` on TikTok)*
 
 <p>
@@ -21,39 +21,39 @@
   <img src="https://img.shields.io/badge/Base-Debian%2013%20Trixie%20%2F%2012-A81D33?style=for-the-badge&logo=debian&logoColor=white" alt="Debian Base">
 </p>
 
-Boot straight from USB or install permanently to your SSD/HDD — zero desktop clutter, zero browser chrome, and built-in **`shadPS4`** + **`GoldHEN`** support on 64-bit PCs.
+Boot directly from USB or install permanently to your SSD/HDD — zero desktop clutter, zero browser chrome, and built-in **`shadPS4`** + **`GoldHEN`** support on 64-bit PCs.
 
-[📥 Downloads](#-available-iso-downloads) • [🖥️ Specs](#-system-requirements--minimum-specs) • [⚠️ Unsupported Chips](#-unsupported-hardware--chips) • [💿 ISO Setup](#-how-to-set-up-flash--install-the-isos) • [🧩 Drivers](#-gpu-wi-fi--nvidia-drivers-automatic-scanner) • [🕹️ Games](#-how-to-install--play-ps4-games-pkg) • [🎨 Themes](#-custom--dynamic-ps4-themes-pkg--p3t--zip) • [🔒 Security](#-security-privacy--closed-source-faq) • [⚖️ Legal](#-licensing-gpl-compliance--legal-notice)
+[Downloads](#available-iso-downloads) · [System Requirements](#system-requirements--minimum-specs) · [Unsupported Hardware](#unsupported-hardware--chips) · [ISO Setup](#how-to-set-up-flash--install-the-isos) · [Drivers](#gpu-wi-fi--nvidia-drivers-automatic-scanner) · [Games](#how-to-install--play-ps4-games-pkg) · [Themes](#custom--dynamic-ps4-themes-pkg--p3t--zip) · [Security](#security-privacy--closed-source-faq) · [Legal](#licensing-gpl-compliance--legal-notice)
 
 </div>
 
 ---
 
-## 📥 Available ISO Downloads
+## Available ISO Downloads
 
 | Edition | File | Architecture | What's Included |
 | :--- | :--- | :--- | :--- |
-| 🟦 **64-bit (Recommended)** | [`OpenOrbis-OS-x86_64.iso`](https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest) | `x86_64` (BIOS + 64-bit UEFI) | Full OpenOrbis-OS + pre-bundled **`shadPS4`**, universal **`shadps4-compat`**, `pkgextract`, & **`GoldHEN`** |
-| ⬜ **32-bit (Legacy PCs)** | [`OpenOrbis-OS-i386.iso`](https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest) | `i386 PAE` (BIOS + 32-bit UEFI) | Full OpenOrbis-OS console shell, Flow, apps, browser, themes & P2P social *(PS4 emulation requires 64-bit)* |
+| **64-bit (Recommended)** | [`OpenOrbis-OS-x86_64.iso`](https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest) | `x86_64` (BIOS + 64-bit UEFI) | Full OpenOrbis-OS + pre-bundled **`shadPS4`**, universal **`shadps4-compat`**, `pkgextract`, & **`GoldHEN`** |
+| **32-bit (Legacy PCs)** | [`OpenOrbis-OS-i386.iso`](https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest) | `i386 PAE` (BIOS + 32-bit UEFI) | Full OpenOrbis-OS console shell, Flow, apps, browser, themes & P2P social *(PS4 emulation requires 64-bit)* |
 
 > [!TIP]
 > Always download the newest ISOs and verify their **SHA-256** checksums on the **[Latest Release](https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest)** page.
 
 ---
 
-## ✨ Highlights
+## Highlights
 
-- **🎮 Dedicated Native Console Shell** — Boots straight into a PS4-style interface with the flowing Wave, boot splash, Quick Menu, Share Menu, Home Folders, Flow color picker, and On-Screen Keyboard (OSK).
-- **⚡ 60–120 FPS Auto-Performance Tuning** — Automatically enables CPU `performance` mode + Turbo Boost, high-performance Intel/AMD GPU clocks, multi-threaded Mesa/Vulkan drivers, HDMI/TV auto-switching, and `zstd` `zram` + swap down to **4 GB RAM**.
-- **🧩 Pre-Bundled `shadPS4` & `GoldHEN`** — Ready out of the box with `shadPS4`, universal non-AVX2 `shadps4-compat` (with 3-stage self-healing Vulkan fallback), `pkgextract`, FTP / BinLoader / Klog / Cheats / Patches / Plugins, and PlayStation Store homebrew/themes.
-- **🕹️ 1–4 Player Local Multiplayer & Controller LEDs** — Plug-and-play USB & Bluetooth support for **DUALSHOCK 4** and **DualSense** controllers with Player 1–4 RGB Light Bar colors (**Blue**, **Red**, **Green**, **Pink**) and global in-game **PS** & **SHARE** buttons.
-- **⚙️ Full Console Apps & Hardware Settings** — Wi-Fi & LAN, Bluetooth pairing, Display Resolution, PipeWire Audio, Fan Control, Internal & USB Extended SSD Storage, Capture Gallery, Internet Browser (with adblock), Music Player, Trophies, Social, Themes, and in-OS **System Software Update**.
+- **Dedicated Native Console Shell** — Boots straight into a PS4-style interface with the flowing Wave, boot splash, Quick Menu, Share Menu, Home Folders, Flow color picker, and On-Screen Keyboard (OSK).
+- **60–120 FPS Auto-Performance Tuning** — Automatically enables CPU `performance` mode + Turbo Boost, high-performance Intel/AMD GPU clocks, multi-threaded Mesa/Vulkan drivers, HDMI/TV auto-switching, and `zstd` `zram` + swap down to **4 GB RAM**.
+- **Pre-Bundled `shadPS4` & `GoldHEN`** — Ready out of the box with `shadPS4`, universal non-AVX2 `shadps4-compat` (with 3-stage self-healing Vulkan fallback), `pkgextract`, FTP / BinLoader / Klog / Cheats / Patches / Plugins, and PlayStation Store homebrew/themes.
+- **1–4 Player Local Multiplayer & Controller LEDs** — Plug-and-play USB & Bluetooth support for **DUALSHOCK 4** and **DualSense** controllers with Player 1–4 RGB Light Bar colors (**Blue**, **Red**, **Green**, **Pink**) and global in-game **PS** & **SHARE** buttons.
+- **Full Console Apps & Hardware Settings** — Wi-Fi & LAN, Bluetooth pairing, Display Resolution, PipeWire Audio, Fan Control, Internal & USB Extended SSD Storage, Capture Gallery, Internet Browser (with adblock), Music Player, Trophies, Social, Themes, and in-OS **System Software Update**.
 
 ---
 
-## 🖥️ System Requirements & Minimum Specs
+## System Requirements & Minimum Specs
 
-### 🟦 64-bit Edition (`OpenOrbis-OS-x86_64.iso` — Recommended)
+### 64-bit Edition (`OpenOrbis-OS-x86_64.iso` — Recommended)
 | Component | Minimum | Recommended |
 | :--- | :--- | :--- |
 | **CPU** | 64-bit `x86_64` (2+ cores; pre-AVX2 supported via `shadps4-compat`) | Modern Intel Core (4th Gen+) / AMD Ryzen 4–6+ cores (with AVX2) |
@@ -62,21 +62,21 @@ Boot straight from USB or install permanently to your SSD/HDD — zero desktop c
 | **Storage** | 4 GB+ USB drive (8 GB+ recommended) / 32 GB+ SSD/HDD | 128 GB+ internal SSD / NVMe |
 | **Boot Mode** | Legacy BIOS or 64-bit UEFI (**Secure Boot Off**) | 64-bit UEFI (**Secure Boot Off**) |
 
-### ⬜ 32-bit Legacy Edition (`OpenOrbis-OS-i386.iso`)
+### 32-bit Legacy Edition (`OpenOrbis-OS-i386.iso`)
 - **CPU / RAM:** Any 32-bit `x86` **PAE**-capable CPU with **2–4 GB RAM** (Legacy BIOS or 32-bit UEFI).
 - **Features:** Runs the full console shell, Flow, themes, Internet Browser, Music Player, Capture Gallery, and P2P Social. *(`shadPS4` PS4 game emulation requires a 64-bit CPU and `OpenOrbis-OS-x86_64.iso`.)*
 
 ---
 
-## ⚠️ Unsupported Hardware & Chips
+## Unsupported Hardware & Chips
 
 <details>
-<summary><b>Click to expand hardware, GPUs, and chips not supported yet</b></summary>
+<summary><b>Click to view hardware, GPUs, and chips not supported yet</b></summary>
 
 <br>
 
 - **Non-x86 Architectures:** **ARM / ARM64** devices (Apple Silicon M1/M2/M3/M4 Macs, Raspberry Pi, Qualcomm Snapdragon laptops) are **not supported**.
-- **Pre-PAE 32-bit CPUs:** Very old CPUs without PAE (Physical Address Extension) are not supported by the `i386` PAE kernel.
+- **Pre-PAE 32-bit CPUs:** Older CPUs without PAE (Physical Address Extension) are not supported by the `i386` PAE kernel.
 - **GPUs Without Vulkan 1.3 (`shadPS4` cannot run hardware-accelerated PS4 games):**
   - **NVIDIA:** Fermi/Tesla (GTX 400/500 & older) and **Kepler** (GTX 600 / 700 series such as GTX 660, 680, 760, 770, 780). Display output and OpenOrbis-OS menus work, but Vulkan 1.3 and Debian 13 proprietary NVIDIA drivers do not support them *(Maxwell GTX 750/900+ and newer are supported)*.
   - **Intel:** Intel GMA and older Intel HD **1st–4th Gen** (HD 2000 / 2500 / 3000 / 4000 / 4400 / 4600). Menus work smoothly, but hardware Vulkan 1.3 games are unsupported.
@@ -89,7 +89,7 @@ Boot straight from USB or install permanently to your SSD/HDD — zero desktop c
 
 ---
 
-## 💿 How to Set Up, Flash & Install the ISOs
+## How to Set Up, Flash & Install the ISOs
 
 ### Step 1 — Pick & Download Your ISO
 - Choose **`OpenOrbis-OS-x86_64.iso`** for all 64-bit desktops/laptops, or **`OpenOrbis-OS-i386.iso`** for older 32-bit PCs, from **[Releases](https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest)**.
@@ -124,7 +124,7 @@ Boot straight from USB or install permanently to your SSD/HDD — zero desktop c
 ### Step 4 — Install to Main Drive or Test Live
 - **Install OpenOrbis-OS to Main Drive (SSD / HDD)** *(Recommended)*
   1. Select **Install OpenOrbis-OS to Main Drive (SSD / HDD)** using Arrow Keys / D-Pad + `Enter` / `×`.
-  2. Pick your internal SSD/HDD *(⚠️ erases all data on that target drive)*.
+  2. Pick your internal SSD/HDD *(warning: erases all data on that target drive)*.
   3. Confirm **Install OpenOrbis-OS Now** (1–4 minutes), unplug the USB when prompted, and select **Restart Console Now**.
 - **Test Now (Live USB)** — Boots straight from USB into RAM without modifying your internal drive *(changes in Live RAM mode reset on reboot)*.
 
@@ -133,7 +133,7 @@ Select your **Language**, connect **Wi-Fi / LAN** (if any drivers are missing, O
 
 ---
 
-## 🧩 GPU, Wi-Fi & NVIDIA Drivers (Automatic Scanner)
+## GPU, Wi-Fi & NVIDIA Drivers (Automatic Scanner)
 
 - **Intel (UHD / Iris Xe / Arc)** and **AMD (Radeon RX / Vega / RDNA / ATI)** drivers + **Vulkan 1.3** (`ANV` / `RADV`) are **preinstalled** out of the box.
 - **Automatic In-OS Driver Popup:** Once connected to Wi-Fi or Ethernet, OpenOrbis-OS scans your GPU, Vulkan ICDs, Wi-Fi, Bluetooth, and SOF Audio firmware and offers **Install Remaining Drivers** right in the PS4 UI (also under **Settings → System → Hardware Drivers**), automatically restarting installed disks once finished.
@@ -144,30 +144,30 @@ Select your **Language**, connect **Wi-Fi / LAN** (if any drivers are missing, O
 
 ---
 
-## 🕹️ How to Install & Play PS4 Games (`.pkg`)
+## How to Install & Play PS4 Games (`.pkg`)
 
 1. Copy decrypted PS4 `.pkg` files (or extracted game folders with `eboot.bin`) onto a **FAT32 / exFAT / NTFS** USB drive.
 2. Plug the USB drive in — it auto-mounts automatically.
 3. Open **Library → Install PKG** (or press `F3`), select your `.pkg`, and press `×` / `Enter`.
-4. Return Home and launch your game tile!
+4. Return Home and launch your game tile.
 
 > [!NOTE]
 > Only decrypted PS4 homebrew / FPKG packages or extracted folders (`eboot.bin`) can run in `shadPS4` (with `shadps4-compat` + 3-stage fallback handling pre-AVX2 CPUs cleanly). If a game requires a missing PS4 `.sprx` module (e.g., `libSceUlt.sprx`), import your own PS4 dump via **Settings → shadPS4 → Install PS4 System Modules**.
 
 ---
 
-## 🎨 Custom & Dynamic PS4 Themes (`.pkg` / `.p3t` / `.zip`)
+## Custom & Dynamic PS4 Themes (`.pkg` / `.p3t` / `.zip`)
 
 1. Copy decrypted PS4 Theme `.pkg` / `.zip` packages or Sony `.p3t` themes (such as themes from [PlayStation Universe PS4 Themes](https://www.psu.com/themes/)) onto your USB drive.
 2. Open **Library → Install PKG** (`F3`) and select the theme file.
-3. Themes install directly into **Settings → Themes** *(never into your game row!)* with Home & Function wallpapers, dynamic WebM backgrounds, custom icons, focus glow/colors, and custom UI sound effects / BGM.
+3. Themes install directly into **Settings → Themes** *(never into your game row)* with Home & Function wallpapers, dynamic WebM backgrounds, custom icons, focus glow/colors, and custom UI sound effects / BGM.
 
 ---
 
-## 🎮 Interactive Reference & Guides
+## Reference & Guides
 
 <details>
-<summary><b>🕹️ Controls (DUALSHOCK 4 / DualSense & Keyboard)</b></summary>
+<summary><b>Controls (DUALSHOCK 4 / DualSense & Keyboard)</b></summary>
 
 <br>
 
@@ -193,7 +193,7 @@ Select your **Language**, connect **Wi-Fi / LAN** (if any drivers are missing, O
 </details>
 
 <details>
-<summary><b>📦 Testing in Oracle VirtualBox (Optional)</b></summary>
+<summary><b>Testing in Oracle VirtualBox (Optional)</b></summary>
 
 <br>
 
@@ -210,7 +210,7 @@ Select your **Language**, connect **Wi-Fi / LAN** (if any drivers are missing, O
 </details>
 
 <details>
-<summary><b>🔧 Troubleshooting</b></summary>
+<summary><b>Troubleshooting</b></summary>
 
 <br>
 
@@ -223,7 +223,7 @@ Select your **Language**, connect **Wi-Fi / LAN** (if any drivers are missing, O
 
 ---
 
-## 🔒 Security, Privacy & Closed-Source FAQ
+## Security, Privacy & Closed-Source FAQ
 
 <details open>
 <summary><b>Why is the shell closed-source, and how do I know the ISOs are safe?</b></summary>
@@ -239,7 +239,7 @@ Select your **Language**, connect **Wi-Fi / LAN** (if any drivers are missing, O
 
 ---
 
-## ⚖️ Licensing, GPL Compliance & Legal Notice
+## Licensing, GPL Compliance & Legal Notice
 
 - **Created by:** **stormiewormie** (`s.edits.storm` on TikTok)
 - **Modified `shadPS4` Emulator (`GPL-2.0-or-later`):**

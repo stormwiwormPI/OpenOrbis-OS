@@ -180,6 +180,17 @@ You can test the ISO and full SSD installation safely inside **Oracle VirtualBox
 
 ---
 
+## Security, Privacy & Closed-Source FAQ
+
+We completely understand being cautious about running an OS image whose custom shell isn't open-source. Here is what OpenOrbis-OS actually does and how you can verify it yourself:
+
+- **Nothing Malicious or Hidden:** OpenOrbis-OS contains **no malware, spyware, telemetry, crypto-miners, keyloggers, or hidden remote access**. The base operating system is built cleanly from standard official **Debian GNU/Linux** (`trixie` / `bookworm`) packages, and all modified GPL components (`shadps4-compat`) have their full source diff and build scripts published right here in [`shadps4-compat/`](./shadps4-compat/).
+- **No Background Tracking:** OpenOrbis-OS works offline out of the box and does not collect analytics, usage stats, or personal data. Network connections only happen when you connect to Wi-Fi, open the Internet Browser, install Linux drivers via Debian `apt`, use P2P social features, or check GitHub Releases in **System Software Update**.
+- **Why the Shell UI Is Closed-Source:** Only the custom console shell interface and launcher integration are kept closed-source, solely to protect the creator's (`stormiewormie`) original UI work and discourage unauthorized clones/rebrands.
+- **Verify & Test Risk-Free:** Every release ISO publishes its **SHA-256 checksum** on the [Releases](https://github.com/stormwiwormPI/OpenOrbis-OS/releases) page so you can verify your download isn't tampered with, and you can test OpenOrbis-OS safely inside **VirtualBox** or in **Live USB ("Test Now")** mode without modifying your internal drive.
+
+---
+
 ## Licensing, GPL Compliance & Legal Notice
 
 - **Created by:** **stormiewormie** (`s.edits.storm` on TikTok)

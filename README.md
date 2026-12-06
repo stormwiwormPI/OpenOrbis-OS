@@ -23,7 +23,7 @@
 
 Boot directly from USB or install permanently to your SSD/HDD — zero desktop clutter, zero browser chrome, and built-in **`shadPS4`** + **`GoldHEN`** support on 64-bit PCs.
 
-[Downloads](#available-iso-downloads) · [System Requirements](#system-requirements--minimum-specs) · [Unsupported Hardware](#unsupported-hardware--chips) · [ISO Setup](#how-to-set-up-flash--install-the-isos) · [Drivers](#gpu-wi-fi--nvidia-drivers-automatic-scanner) · [Games](#how-to-install--play-ps4-games-pkg) · [Themes](#custom--dynamic-ps4-themes-pkg--p3t--zip) · [Security](#security-privacy--closed-source-faq) · [Legal](#licensing-gpl-compliance--legal-notice)
+[Downloads](#available-iso-downloads) · [Screenshots](#screenshots) · [System Requirements](#system-requirements--minimum-specs) · [Unsupported Hardware](#unsupported-hardware--chips) · [ISO Setup](#how-to-set-up-flash--install-the-isos) · [Drivers](#gpu-wi-fi--nvidia-drivers-automatic-scanner) · [Games](#how-to-install--play-ps4-games-pkg) · [Themes](#custom--dynamic-ps4-themes-pkg--p3t--zip) · [Security](#security-privacy--closed-source-faq) · [Legal](#licensing-gpl-compliance--legal-notice)
 
 </div>
 
@@ -48,6 +48,16 @@ Boot directly from USB or install permanently to your SSD/HDD — zero desktop c
 - **Pre-Bundled `shadPS4` & `GoldHEN`** — Ready out of the box with `shadPS4`, universal non-AVX2 `shadps4-compat` (with 3-stage self-healing Vulkan fallback), `pkgextract`, FTP / BinLoader / Klog / Cheats / Patches / Plugins, and PlayStation Store homebrew/themes.
 - **1–4 Player Local Multiplayer & Controller LEDs** — Plug-and-play USB & Bluetooth support for **DUALSHOCK 4** and **DualSense** controllers with Player 1–4 RGB Light Bar colors (**Blue**, **Red**, **Green**, **Pink**) and global in-game **PS** & **SHARE** buttons.
 - **Full Console Apps & Hardware Settings** — Wi-Fi & LAN, Bluetooth pairing, Display Resolution, PipeWire Audio, Fan Control, Internal & USB Extended SSD Storage, Capture Gallery, Internet Browser (with adblock), Music Player, Trophies, Social, Themes, and in-OS **System Software Update**.
+
+---
+
+## Screenshots
+
+| Installer & Live Boot Setup | Console Welcome Screen |
+| :---: | :---: |
+| ![OpenOrbis-OS Installation & Setup](./screenshots/01-installer.png) | ![OpenOrbis-OS Welcome Screen](./screenshots/02-welcome.png) |
+| **Home Screen & Function Bar** | **System Settings** |
+| ![OpenOrbis-OS Home Screen](./screenshots/03-home.png) | ![OpenOrbis-OS System Settings](./screenshots/04-settings.png) |
 
 ---
 

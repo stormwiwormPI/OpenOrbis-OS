@@ -1,0 +1,90 @@
+================================================================================
+OPENORBIS-OS LICENSE & THIRD-PARTY COMPLIANCE NOTICE
+================================================================================
+
+1. PROPRIETARY COMPONENTS (CUSTOM SHELL, UI & OS CONFIGURATION)
+Copyright (c) 2026 stormwiwormPI. All Rights Reserved.
+
+The custom desktop shell, launcher interface, branding assets, artwork, and
+custom OS integration scripts included in OpenOrbis-OS (collectively, the
+"Proprietary Software") are the exclusive property of stormwiwormPI.
+
+License Grant:
+Subject to your compliance with these terms, you are granted a personal,
+non-exclusive, non-transferable, revocable, royalty-free license to download,
+install, and run the Proprietary Software solely as part of the official,
+unmodified OpenOrbis-OS distribution for personal, non-commercial use.
+
+Restrictions:
+Except to the extent expressly permitted by applicable law or third-party
+open-source licenses, you may not:
+- Copy, modify, adapt, translate, or create derivative works of the Proprietary
+  Software;
+- Redistribute, sublicense, rent, lease, or host the Proprietary Software
+  independently or as part of a modified distribution without prior written
+  permission from the copyright holder; or
+- Reverse engineer, decompile, or disassemble the Proprietary Software.
+
+Trademarks:
+"OpenOrbis-OS" and associated logos are trademarks of stormwiwormPI. All other
+trademarks, product names, and logos are the property of their respective
+owners. OpenOrbis-OS is an independent project and is not affiliated with,
+endorsed by, or sponsored by Sony Interactive Entertainment or the upstream
+shadPS4 and Debian projects.
+
+Disclaimer of Warranty & Limitation of Liability:
+THE PROPRIETARY SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, LOSS OF DATA, HARDWARE DAMAGE, OR SYSTEM
+INTERRUPTION) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+2. OPEN-SOURCE COMPONENTS & GPL-2.0 COMPLIANCE
+OpenOrbis-OS aggregates and distributes third-party free and open-source
+software ("FOSS") alongside the Proprietary Software. Each FOSS component
+remains governed solely by its respective open-source license, and nothing in
+Section 1 restricts your rights under those licenses.
+
+A. Modified shadPS4 Emulator (GPL-2.0)
+   This distribution includes a custom-compiled and modified build of shadPS4
+   (including universal non-AVX2 compatibility adjustments). In compliance with
+   the GNU General Public License, Version 2.0 (GPL-2.0), the complete
+   corresponding source code—including build scripts and modifications—is
+   publicly available at:
+   - Modified Source Repository: https://github.com/stormwiwormPI/shadPS4
+   - Upstream Project: https://github.com/shadps4-emu/shadPS4
+
+B. Debian GNU/Linux Base System & Bundled Packages
+   The underlying operating system is built on Debian GNU/Linux. Included system
+   packages are licensed under their respective open-source licenses (such as
+   GPL-2.0, GPL-3.0, LGPL, MIT, BSD, and Apache-2.0). Full copyright notices and
+   license texts for installed packages are located inside the OS image at:
+   /usr/share/doc/
+   Complete corresponding source code for Debian packages can be obtained via:
+   https://www.debian.org/distrib/packages
+
+C. Written Offer for Corresponding Source Code (GPL-2.0 Section 3)
+   In accordance with Section 3(b) of the GPL-2.0, stormwiwormPI offers to
+   provide any third party who receives a binary copy of OpenOrbis-OS with a
+   complete machine-readable copy of the corresponding source code for all
+   GPL-licensed components distributed herein, at no charge (or for a charge no
+   more than the physical cost of performing source distribution, if requested
+   on physical media).
+
+   You may obtain the source code directly from the repositories listed above,
+   or request it by opening an issue at:
+   https://github.com/stormwiwormPI/OpenOrbis-OS/issues
+
+   This written offer is valid for at least three (3) years from the date you
+   received this distribution, and for as long as spare parts or customer
+   support are offered for this software release.
+
+--------------------------------------------------------------------------------
+
+3. GNU GENERAL PUBLIC LICENSE, VERSION 2.0 (FULL TEXT)
+[PASTE THE FULL PLAIN-TEXT GPL-2.0 LICENSE FROM:]
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt

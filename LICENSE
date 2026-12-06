@@ -49,6 +49,14 @@ software ("FOSS") alongside the Proprietary Software. Each FOSS component
 remains governed solely by its respective open-source license, and nothing in
 Section 1 restricts your rights under those licenses.
 
+Process Separation / Mere Aggregation (GPL-2.0):
+OpenOrbis-OS launches shadPS4 and shadps4-compat strictly as standalone
+user-space executables via OS process execution (command-line arguments and
+environment variables), with no static or dynamic linking into OpenOrbis-OS's
+proprietary shell UI or host daemon. Accordingly, the custom OpenOrbis-OS shell
+and host software remain closed-source under Section 1, while shadPS4 and
+shadps4-compat remain open-source under GNU GPL v2.0 or later.
+
 A. Modified shadPS4 Emulator (GPL-2.0)
    This distribution includes a custom-compiled and modified build of shadPS4
    (including universal non-AVX2 compatibility adjustments). In compliance with

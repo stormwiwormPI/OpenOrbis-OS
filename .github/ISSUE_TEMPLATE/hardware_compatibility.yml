@@ -1,0 +1,35 @@
+name: Hardware Compatibility Report
+description: Report a PC, GPU, Wi-Fi card, or controller that works great or needs driver support
+title: "[Hardware]: "
+labels: ["hardware"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: PC / Laptop Model
+      placeholder: "e.g. ThinkPad T14 Gen 3 / Custom Desktop"
+    validations:
+      required: true
+  - type: input
+    id: cpu_gpu
+    attributes:
+      label: CPU & GPU
+      placeholder: "e.g. Ryzen 5 5600X + RX 6600 XT"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Overall Status
+      options:
+        - Everything works out of the box
+        - Works after driver installer / Ctrl+Alt+F2
+        - Partially working (Wi-Fi / Audio / GPU issue)
+        - Fails to boot
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Details & Notes
+      placeholder: Share what worked, what failed, or which driver fixed it.

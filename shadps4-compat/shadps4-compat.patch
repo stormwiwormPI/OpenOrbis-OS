@@ -1,0 +1,26 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 96387e0..4027b0d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -62,7 +62,7 @@ endif()
+ if (ARCHITECTURE STREQUAL "x86_64")
+     # Target x86-64-v3 CPU architecture as this is a good balance between supporting performance critical
+     # instructions like AVX2 and maintaining support for older CPUs.
+-    add_compile_options(-march=x86-64-v3)
++    add_compile_options(-march=x86-64 -mtune=generic -mno-avx -mno-avx2 -mno-fma -mno-bmi -mno-bmi2 -mno-avx512f)
+ endif()
+ 
+ cmake_host_system_information(RESULT PROC_INFO QUERY PROCESSOR_DESCRIPTION)
+diff --git a/src/core/libraries/audio/sdl_audio_out.cpp b/src/core/libraries/audio/sdl_audio_out.cpp
+index c9a34c8..1e126d0 100644
+--- a/src/core/libraries/audio/sdl_audio_out.cpp
++++ b/src/core/libraries/audio/sdl_audio_out.cpp
+@@ -16,7 +16,7 @@
+ #include "core/libraries/kernel/threads.h"
+ 
+ // SIMD support detection
+-#if defined(__x86_64__) || defined(_M_X64)
++#if defined(__SSE4_1__)
+ #include <immintrin.h>
+ #define HAS_SSE2
+ #endif

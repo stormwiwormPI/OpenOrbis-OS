@@ -149,8 +149,16 @@ You can test the ISO and full SSD installation safely inside **Oracle VirtualBox
 
 ---
 
-## Credits & Legal Notice
+## Licensing, GPL Compliance & Legal Notice
 
 - **Created by:** **stormiewormie** (`s.edits.storm` on TikTok)
-- **Emulator:** Powered by the open-source [shadPS4](https://github.com/shadps4-emu/shadPS4) emulator.
-- **Legal:** OpenOrbis-OS does **not** include any copyrighted Sony PlayStation firmware, BIOS, keys, or commercial games. Users are responsible for supplying their own legally obtained homebrew or game backups.
+- **Modified `shadPS4` Emulator (`GPL-2.0-or-later`):**
+  - OpenOrbis-OS invokes the open-source [shadPS4](https://github.com/shadps4-emu/shadPS4) emulator (`v.0.21.0`) as a standalone user-space executable, bundling both upstream Linux `shadPS4` and OpenOrbis-OS's modified universal x86-64 build (`shadps4-compat`, compiled without AVX/AVX2/FMA/BMI/AVX-512 so older 64-bit CPUs launch without `SIGILL` `-4` crashes).
+  - In full compliance with the **GNU General Public License v2.0 or later (`GPL-2.0-or-later`)**, the compiled `shadps4-compat` binary, exact source diff (`shadps4-compat.patch`), modified source files, reproducible build script, and full GPL-2.0 license text (`COPYING`) are published in [`shadps4-compat/`](./shadps4-compat/) of this repository (upstream repository: https://github.com/shadps4-emu/shadPS4).
+- **Other Open-Source Components:**
+  - OpenOrbis-OS aggregates standard Debian GNU/Linux packages (`GPL-2.0`, `GPL-3.0`, `LGPL`, `MIT`, `BSD`, `Apache-2.0`), including the Linux kernel, GRUB2, Mesa, PipeWire, WirePlumber, FFmpeg, Chromium, Openbox, and BlueZ. Package license notices reside in `/usr/share/doc/` on the OS, and corresponding source packages are available via [Debian Packages](https://www.debian.org/distrib/packages) or by opening an issue in this repository.
+- **Proprietary Shell & OS Configuration:**
+  - The custom OpenOrbis-OS shell UI, branding assets, and OS configuration scripts remain proprietary under [LICENSE](./LICENSE). Nothing in `LICENSE` restricts any rights granted under the GNU GPL or other open-source licenses for third-party FOSS components.
+- **No Copyrighted Sony Content & Trademark Disclaimer:**
+  - OpenOrbis-OS does **not** include any copyrighted Sony PlayStation firmware, BIOS, cryptographic keys, `.sprx` system modules, retail games, or commercial themes. Users are solely responsible for supplying legally obtained homebrew, self-dumped `.sprx` modules, or legal backups of games they own.
+  - *"PlayStation", "PS4", "DUALSHOCK", "DualSense", and "Orbis" are trademarks or registered trademarks of Sony Interactive Entertainment Inc. OpenOrbis-OS is an independent community project and is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment Inc., Debian, or the shadPS4 project.*

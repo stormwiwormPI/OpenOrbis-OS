@@ -1,0 +1,57 @@
+================================================================================
+OPENORBIS-OS LICENSE & THIRD-PARTY COMPLIANCE NOTICE
+================================================================================
+
+1. PROPRIETARY COMPONENTS (CUSTOM SHELL, UI & OS CONFIGURATION)
+Copyright (c) 2026 stormwiwormPI. All Rights Reserved.
+
+The custom desktop shell, launcher interface, branding assets, and custom OS
+integration scripts included in OpenOrbis-OS (collectively, the "Proprietary
+Software") are proprietary and confidential. 
+
+You are granted a non-exclusive, non-transferable, royalty-free license to
+download, install, and run the Proprietary Software as part of the official
+OpenOrbis-OS distribution for personal, non-commercial use. You may not
+decompile, reverse engineer, redistribute, or create derivative works from the
+Proprietary Software without prior written permission from the copyright holder.
+
+THE PROPRIETARY SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+--------------------------------------------------------------------------------
+
+2. OPEN-SOURCE COMPONENTS & GPL-2.0 COMPLIANCE
+OpenOrbis-OS bundles and distributes third-party free and open-source software,
+which remain governed by their respective licenses:
+
+A. Modified shadPS4 Emulator (GPL-2.0)
+   This distribution includes a custom-compiled/modified version of shadPS4
+   (including universal non-AVX2 compatibility adjustments). In compliance with
+   the GNU General Public License, version 2.0 (GPL-2.0), the complete
+   corresponding source code for this modified build is publicly available at:
+   - Modified Source Repository: https://github.com/stormwiwormPI/shadPS4
+   - Upstream Project: https://github.com/shadps4-emu/shadPS4
+
+B. Debian GNU/Linux Base System
+   The underlying operating system is built on Debian GNU/Linux. Included system
+   packages are licensed under their respective open-source licenses (GPL-2.0,
+   GPL-3.0, LGPL, MIT, BSD, etc.). Full copyright notices and license texts for
+   every installed package are located inside the OS image at:
+   /usr/share/doc/
+   Complete source code for Debian packages can be obtained from:
+   https://www.debian.org/distrib/packages
+
+C. Written Offer for Source Code (GPL-2.0 Section 3)
+   In accordance with Section 3 of the GPL-2.0, anyone who receives a binary copy
+   of OpenOrbis-OS may obtain the complete corresponding machine-readable source
+   code for all GPL-licensed components from the repositories listed above, or
+   by opening an issue on the official repository:
+   https://github.com/stormwiwormPI/OpenOrbis-OS/issues
+   This offer is valid for at least three (3) years from the date of distribution.
+
+--------------------------------------------------------------------------------
+
+3. GNU GENERAL PUBLIC LICENSE, VERSION 2
+[PASTE THE FULL PLAIN-TEXT GPL-2.0 LICENSE FROM:]
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt

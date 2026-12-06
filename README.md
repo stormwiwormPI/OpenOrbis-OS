@@ -25,15 +25,34 @@ A standalone **PlayStation 4 console operating system** available in **64-bit** 
 
 ---
 
-## System Requirements
+## System Requirements & Minimum Specs
 
+### 64-bit Edition (`OpenOrbis-OS-x86_64.iso` — Recommended)
 | Component | Minimum | Recommended |
 | :--- | :--- | :--- |
-| **CPU** | 64-bit x86_64 (4+ threads) | Modern Intel / AMD 6+ threads |
-| **RAM** | **4 GB** (auto-tuned with `zram` + swap) | **8–16 GB+** |
-| **GPU** | Vulkan 1.3 capable (Intel UHD / AMD / NVIDIA) | Dedicated Vulkan GPU (RX / GTX / RTX / Arc) |
-| **Storage** | 8 GB USB drive (Live) / 32 GB+ SSD/HDD (Install) | 128 GB+ SSD / NVMe |
-| **Boot Mode** | Legacy BIOS or UEFI (64-bit, **Secure Boot Off**) | UEFI 64-bit (**Secure Boot Off**) |
+| **CPU** | 64-bit `x86_64` (2+ cores; pre-AVX2 CPUs supported via `shadps4-compat`) | Modern Intel Core (4th Gen+) / AMD Ryzen 4–6+ cores (with AVX2) |
+| **RAM** | **4 GB** (auto-tuned with `zstd` `zram` + swapfile) | **8–16 GB+** (required for heavier PS4 titles) |
+| **GPU** | Display GPU for UI; **Vulkan 1.3** GPU for `shadPS4` PS4 games | AMD Radeon RX/Vega/RDNA, Intel Iris Xe/Arc, or NVIDIA GTX 900+/RTX |
+| **Storage** | 4 GB+ USB drive (8 GB+ recommended) / 32 GB+ SSD/HDD for install | 128 GB+ internal SSD / NVMe |
+| **Boot Mode** | Legacy BIOS or 64-bit UEFI (**Secure Boot Off**) | 64-bit UEFI (**Secure Boot Off**) |
+
+### 32-bit Legacy Edition (`OpenOrbis-OS-i386.iso`)
+- **CPU / RAM:** Any 32-bit `x86` **PAE**-capable CPU with **2–4 GB RAM** (Legacy BIOS or 32-bit UEFI).
+- **Features:** Runs the full OpenOrbis-OS console shell, Flow, themes, Internet Browser, Music Player, Capture Gallery, and P2P Social. *(`shadPS4` PS4 game emulation requires a 64-bit CPU and `OpenOrbis-OS-x86_64.iso`.)*
+
+---
+
+## Unsupported Hardware & Chips (Not Supported Yet)
+
+- **Non-x86 Architectures:** **ARM / ARM64** devices (Apple Silicon M1/M2/M3/M4 Macs, Raspberry Pi, Qualcomm Snapdragon laptops) are **not supported**.
+- **Pre-PAE 32-bit CPUs:** Very old CPUs without PAE (Physical Address Extension) are not supported by the `i386` PAE kernel.
+- **GPUs Without Vulkan 1.3 (`shadPS4` will not run hardware-accelerated PS4 games):**
+  - **NVIDIA:** Fermi/Tesla (GTX 400/500 & older) and **Kepler** (GTX 600 / 700 series such as GTX 660, 680, 760, 770, 780). Display output and OpenOrbis-OS menus work, but Vulkan 1.3 and Debian 13 proprietary NVIDIA drivers do not support them *(Maxwell GTX 750/900+ and newer are supported)*.
+  - **Intel:** Intel GMA and older Intel HD **1st–4th Gen** (HD 2000 / 2500 / 3000 / 4000 / 4400 / 4600). Menus work smoothly, but hardware Vulkan 1.3 games are unsupported.
+  - **AMD / ATI:** Older pre-GCN Radeon **HD 5000 / 6000** (Terascale) and legacy ATI chips work for menus, but lack Vulkan 1.3 support.
+- **Certain Wi-Fi, Audio & Laptop Chips:**
+  - Bleeding-edge **Wi-Fi 7** chips lacking Debian 6.12 kernel/firmware support (e.g., some MediaTek MT7925/MT7927 or Realtek RTL8922AE revisions) and proprietary **Apple T2** MacBook audio/Wi-Fi/touchbar controllers may not work out of the box (a USB Ethernet adapter or Intel AX200/AX210 card works as a reliable fallback).
+  - Turning **Secure Boot** On in BIOS/UEFI blocks proprietary NVIDIA kernel drivers from loading.
 
 ---
 
@@ -47,36 +66,48 @@ A standalone **PlayStation 4 console operating system** available in **64-bit** 
 
 ---
 
-## How to Install & Use OpenOrbis-OS
+## How to Set Up, Flash & Install the ISOs
 
-### 1. Download `OpenOrbis-OS-x86_64.iso`
-Download the latest **`OpenOrbis-OS-x86_64.iso`** from the **Releases** section of this repository.
+### 1. Choose & Download the Right ISO
+Download the latest release from the **[Releases](https://github.com/stormwiwormPI/OpenOrbis-OS/releases)** page:
+- **`OpenOrbis-OS-x86_64.iso`** — For all 64-bit desktops/laptops (includes `shadPS4` + `shadps4-compat` + `GoldHEN`).
+- **`OpenOrbis-OS-i386.iso`** — Only for older 32-bit PCs (menus, apps, themes, browser & media; no PS4 emulation).
 
-### 2. Flash to a USB Drive
-1. Insert a USB flash drive (**4 GB or larger** — all data on the USB will be erased).
-2. Open **[Rufus](https://rufus.ie/)** (Windows) or **[balenaEtcher](https://etcher.balena.io/)** (Windows / macOS / Linux).
-3. Select **`OpenOrbis-OS-x86_64.iso`** and your USB drive, then flash it (in Rufus, **DD Image mode** is recommended if prompted).
+### 2. Flash the ISO to a USB Drive (4 GB+ Recommended: 8 GB+)
+> ⚠️ **All existing data on the USB flash drive will be erased.**
 
-### 3. Boot Your PC from the USB
-1. Plug the USB drive into the PC and power it on.
-2. Press your PC's **Boot Menu** key (`F12`, `F11`, `F8`, `Esc`, or `Del` depending on motherboard/laptop) and choose your USB drive.
-   - *Tip:* Make sure **Secure Boot** is turned **Off** in BIOS/UEFI settings.
+- **Windows ([Rufus](https://rufus.ie/) — Recommended):**
+  1. Insert your USB drive and open Rufus.
+  2. Click **SELECT** and pick `OpenOrbis-OS-x86_64.iso` (or `i386`).
+  3. Click **START**. If Rufus asks between *ISO Image mode* and *DD Image mode*, choose **Write in DD Image mode**.
+- **Windows / macOS / Linux ([balenaEtcher](https://etcher.balena.io/)):**
+  1. Open balenaEtcher → **Flash from file** → select the `.iso`.
+  2. **Select target** → choose your USB drive → **Flash!**.
+- **Linux Terminal (`dd`):**
+  ```bash
+  sudo dd if=OpenOrbis-OS-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+  ```
+  *(Replace `/dev/sdX` with your whole USB device such as `/dev/sdb`, never a partition like `/dev/sdb1`.)*
 
-### 4. Choose Install or Test Live
-When booting from the USB/ISO, OpenOrbis-OS opens straight into the **OpenOrbis-OS Installation & Setup** screen:
+### 3. Prepare BIOS / UEFI & Boot from USB
+1. Enter your PC's BIOS/UEFI setup (`Del`, `F2`, `F10`, or `Esc` at power-on) and turn **Secure Boot OFF** (required for unsigned/NVIDIA drivers).
+2. If you plan to **dual-boot** alongside Windows, disable **Windows Fast Startup** first (*Control Panel → Power Options → Choose what the power buttons do → uncheck Turn on fast startup*) so Windows doesn't lock or corrupt shared partitions.
+3. Plug in the USB drive, power on the PC, press your **Boot Menu** key (`F12`, `F11`, `F8`, `Esc`, or `Del`), and select your USB drive.
+
+### 4. Choose Install to Drive or Test Live
+When OpenOrbis-OS boots from USB, you'll see the **OpenOrbis-OS Installation & Setup** screen:
 
 - **Install OpenOrbis-OS to Main Drive (SSD / HDD)** *(Recommended for a dedicated console)*
-  1. Select **Install OpenOrbis-OS to Main Drive (SSD / HDD)** using Arrow Keys / D-Pad + `Enter` / `×` (or click).
+  1. Select **Install OpenOrbis-OS to Main Drive (SSD / HDD)** using Arrow Keys / D-Pad + `Enter` / `×`.
   2. Pick your internal SSD/HDD (⚠️ **all existing data and OS on the selected drive will be erased**).
-  3. Confirm **Install OpenOrbis-OS Now** and wait 1–4 minutes while OpenOrbis-OS partitions the drive (GPT BIOS + UEFI), installs system files + swap, and configures the PlayStation bootloader.
-  4. When **OpenOrbis-OS Installation Complete!** appears, remove your USB drive and press **Restart Console Now**.
-  5. From now on, your PC boots directly into OpenOrbis-OS every time you turn it on!
+  3. Confirm **Install OpenOrbis-OS Now** and wait 1–4 minutes while OpenOrbis-OS creates GPT BIOS/UEFI partitions, writes the system + swap, and configures GRUB.
+  4. When **OpenOrbis-OS Installation Complete!** appears, unplug your USB drive and select **Restart Console Now**.
+  5. Your PC now boots straight into OpenOrbis-OS automatically every time you turn it on!
 - **Test Now (Use OpenOrbis-OS Without Installing)**
-  - Try OpenOrbis-OS live directly from the USB/ISO without modifying your internal hard drive.
+  - Boots directly from the USB into RAM without modifying your internal drive *(settings/games installed in Live RAM mode are not saved after reboot unless installed to a drive)*.
 
-### 5. First-Time OpenOrbis-OS Setup
-On first boot into OpenOrbis-OS, walk through the quick PS4 Initial Setup wizard:
-- Choose your **Language**, connect to **Wi-Fi / LAN** (or skip for later), set your **Time Zone**, pick your **Profile Name & Avatar**, and press **Start Now** to enter the PS4 Home screen.
+### 5. First-Time Console Setup
+Walk through the quick PS4 Initial Setup wizard: pick your **Language**, connect to **Wi-Fi / LAN** (if missing drivers are detected, OpenOrbis-OS will offer to install them automatically), set your **Time Zone**, create your **Profile**, and press **Start Now**.
 
 ---
 
@@ -159,6 +190,7 @@ You can test the ISO and full SSD installation safely inside **Oracle VirtualBox
   - OpenOrbis-OS aggregates standard Debian GNU/Linux packages (`GPL-2.0`, `GPL-3.0`, `LGPL`, `MIT`, `BSD`, `Apache-2.0`), including the Linux kernel, GRUB2, Mesa, PipeWire, WirePlumber, FFmpeg, Chromium, Openbox, and BlueZ. Package license notices reside in `/usr/share/doc/` on the OS, and corresponding source packages are available via [Debian Packages](https://www.debian.org/distrib/packages) or by opening an issue in this repository.
 - **Proprietary Shell & OS Configuration (Process Separation / Mere Aggregation):**
   - OpenOrbis-OS launches `shadps4` and `shadps4-compat` strictly as standalone user-space executables via OS process execution (command-line arguments and environment variables), with **no static or dynamic linking** into OpenOrbis-OS's proprietary shell UI or host daemon. Under GPL-2.0 mere aggregation, the custom OpenOrbis-OS shell UI, branding assets, and host software remain closed-source proprietary software under [LICENSE](./LICENSE), while `shadps4` and `shadps4-compat` remain fully open-source under GPL-2.0-or-later in [`shadps4-compat/`](./shadps4-compat/). Nothing in `LICENSE` restricts any rights granted under the GNU GPL or other open-source licenses for third-party FOSS components.
-- **No Copyrighted Sony Content & Trademark Disclaimer:**
-  - OpenOrbis-OS does **not** include any copyrighted Sony PlayStation firmware, BIOS, cryptographic keys, `.sprx` system modules, retail games, or commercial themes. Users are solely responsible for supplying legally obtained homebrew, self-dumped `.sprx` modules, or legal backups of games they own.
+- **PlayStation Firmware, Games & UI Assets Notice:**
+  - OpenOrbis-OS does **not** include any Sony PlayStation system firmware, BIOS, cryptographic keys, `.sprx` system modules, retail games, or paid commercial themes. Users are solely responsible for supplying legally obtained homebrew, self-dumped `.sprx` modules from their own console, or legal backups of games they own.
+  - The user interface includes PlayStation-style icons, logos, artwork, and UI sound effects for visual/audio familiarity. All PlayStation-related trademarks, logos, UI artwork, and sound effects remain the property of **Sony Interactive Entertainment Inc.**, are not claimed as OpenOrbis-OS's own work or licensed under open-source terms, and any specific asset will be promptly removed or replaced upon valid rightsholder request.
   - *"PlayStation", "PS4", "DUALSHOCK", "DualSense", and "Orbis" are trademarks or registered trademarks of Sony Interactive Entertainment Inc. OpenOrbis-OS is an independent community project and is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment Inc., Debian, or the shadPS4 project.*

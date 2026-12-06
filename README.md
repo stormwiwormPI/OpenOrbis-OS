@@ -51,6 +51,19 @@ Boot directly from USB or install permanently to your SSD/HDD — zero desktop c
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart LR
+    Boot["GRUB2 / Plymouth\n(BIOS & UEFI)"] --> Session["OpenOrbis-OS Session\n(Xorg + Openbox + PipeWire + BlueZ)"]
+    Session --> Shell["Proprietary Console UI\n(Home, Themes, Settings, Store, Library)"]
+    Shell <-->|WebSocket / Local IPC| Daemon["System Host Daemon\n(Hardware, Drivers, Storage, Networking)"]
+    Daemon -->|Process Exec| Emu["shadPS4 / shadps4-compat\n(GPL-2.0-or-later, Standalone Process)"]
+    Emu --> Vulkan["Mesa ANV / RADV / NVIDIA / Lavapipe\n(Vulkan 1.3 + No-Tessellation Layer)"]
+```
+
+---
+
 ## Screenshots
 
 | Installer & Live Boot Setup | Console Welcome Screen |

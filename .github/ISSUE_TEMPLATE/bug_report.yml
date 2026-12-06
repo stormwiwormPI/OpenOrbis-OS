@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a crash, boot issue, driver problem, or UI bug in OpenOrbis-OS
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: OpenOrbis-OS Edition & Version
+      options:
+        - OpenOrbis-OS-x86_64 (v1.0.6)
+        - OpenOrbis-OS-i386 (v1.0.6)
+        - Older version
+    validations:
+      required: true
+  - type: dropdown
+    id: boot_mode
+    attributes:
+      label: How are you running OpenOrbis-OS?
+      options:
+        - Installed to Internal SSD / HDD
+        - Live USB (Test Now)
+        - Oracle VirtualBox / VM
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: PC Hardware (CPU, GPU, Wi-Fi, RAM)
+      placeholder: "e.g. Intel i5-1235U, Intel Iris Xe, 8 GB RAM, Lenovo ThinkPad"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly, including any error code or title ID if a game crashed.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs (optional)
+      description: Paste any relevant lines from D:\logs\ (on the OPENORBIS partition) if applicable.

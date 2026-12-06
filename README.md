@@ -9,6 +9,7 @@
   <a href="https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest">
     <img src="https://img.shields.io/badge/Release-v1.0.6-0070D1?style=for-the-badge&logo=playstation&logoColor=white" alt="Release v1.0.6">
   </a>
+  <img src="https://img.shields.io/badge/Status-Early%20Beta%20(WIP)-D97706?style=for-the-badge" alt="Early Beta WIP">
   <a href="https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest">
     <img src="https://img.shields.io/badge/64--bit-x86__64%20(shadPS4%20%2B%20GoldHEN)-00439C?style=for-the-badge" alt="64-bit x86_64">
   </a>
@@ -26,6 +27,9 @@ Boot directly from USB or install permanently to your SSD/HDD — zero desktop c
 [Downloads](#available-iso-downloads) · [Screenshots](#screenshots) · [System Requirements](#system-requirements--minimum-specs) · [Unsupported Hardware](#unsupported-hardware--chips) · [ISO Setup](#how-to-set-up-flash--install-the-isos) · [Drivers](#gpu-wi-fi--nvidia-drivers-automatic-scanner) · [Games](#how-to-install--play-ps4-games-pkg) · [Themes](#custom--dynamic-ps4-themes-pkg--p3t--zip) · [Security](#security-privacy--closed-source-faq) · [Legal](#licensing-gpl-compliance--legal-notice)
 
 </div>
+
+> [!WARNING]
+> **Early Beta Notice:** OpenOrbis-OS is **very early in beta and is not finished yet**. Expect bugs, missing or incomplete features, hardware quirks, and breaking changes between updates. Back up important data and test in **Live USB ("Test Now")** or **VirtualBox** before installing to a main drive.
 
 ---
 

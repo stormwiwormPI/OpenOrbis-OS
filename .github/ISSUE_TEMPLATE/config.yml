@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Latest ISOs & SHA-256 Checksums
+    url: https://github.com/stormwiwormPI/OpenOrbis-OS/releases/latest
+    about: Download the latest OpenOrbis-OS release before reporting a bug.
+  - name: Setup, Specs & Troubleshooting Guide
+    url: https://github.com/stormwiwormPI/OpenOrbis-OS#readme
+    about: Check minimum specs, unsupported chips, BIOS/Secure Boot, and flashing steps.
